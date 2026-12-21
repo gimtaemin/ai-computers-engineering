@@ -14,3 +14,8 @@ header p { margin: 4px 0 0; color: #666; }
 .note { margin: 0 0 12px; overflow-wrap: anywhere; }
 .map-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; background: #e8793a; color: #fff; border-radius: 8px; text-decoration: none; font-weight: 600; }
 .status { text-align: center; color: #666; }
+.filters { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 8px; }
+.field { display: grid; gap: 2px; font-size: .85rem; color: #666; }
+.field select { min-height: 44px; font-size: 1rem; padding: 0 8px; border: 1px solid #d8cfc2; border-radius: 8px; background: #fff; color: #2b2b2b; }
+.clear { min-height: 44px; align-self: end; border: 1px solid #e8793a; background: #fff; color: #c25a1f; border-radius: 8px; font-size: 1rem; font-weight: 600; }
+.count { margin: 4px 0 12px; font-weight: 600; }
