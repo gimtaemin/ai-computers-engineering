@@ -52,3 +52,14 @@ test('목록이 배열이 아니거나 비어 있으면 오류', () => {
   assert.ok(validatePlaces({}).length > 0);
   assert.ok(validatePlaces([]).length > 0);
 });
+
+test('photo 는 선택 항목이며 있으면 비어 있지 않은 http(s) 또는 상대 경로 문자열이어야 한다', () => {
+  for (const photo of ['https://example.com/a.jpg', 'images/a.jpg', './a.jpg']) {
+    assert.deepEqual(validatePlaces([{ ...valid(), photo }]), [], photo);
+  }
+  for (const photo of ['', '   ', 42, null, 'javascript:alert(1)']) {
+    const errors = validatePlaces([{ ...valid(), photo }]);
+    assert.equal(errors.length, 1, String(photo));
+    assert.match(errors[0], /photo/);
+  }
+});

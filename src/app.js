@@ -1,4 +1,5 @@
 import { renderCard } from './render.js';
+import { DOG_POLICIES, DOG_SIZES } from './validate.mjs';
 import { filterPlaces, distinctValues } from './filter.mjs';
 
 const list = document.getElementById('places');
@@ -7,10 +8,10 @@ const form = document.getElementById('filters');
 const count = document.getElementById('count');
 const empty = document.getElementById('empty');
 
-// [criteria key, label, options]; null options = derived from data.
-const FIXED = {
-  dogPolicy: ['반려견 동반 조건', ['실내 가능', '테라스만', '불가']],
-  dogSize: ['반려견 크기', ['소형견', '대형견']],
+// Filter selects whose options are a fixed vocabulary (the rest are derived from data): key -> [label, options].
+const FIXED_FILTER_OPTIONS = {
+  dogPolicy: ['반려견 동반 조건', DOG_POLICIES],
+  dogSize: ['허용 견종 크기 (내 반려견)', DOG_SIZES],
 };
 
 function buildSelect(key, label, options) {
@@ -33,8 +34,8 @@ try {
   form.append(
     buildSelect('neighborhood', '동네', distinctValues(places, 'neighborhood')),
     buildSelect('cuisine', '음식 종류', distinctValues(places, 'cuisine')),
-    buildSelect('dogPolicy', FIXED.dogPolicy[0], FIXED.dogPolicy[1]),
-    buildSelect('dogSize', FIXED.dogSize[0], FIXED.dogSize[1]),
+    buildSelect('dogPolicy', FIXED_FILTER_OPTIONS.dogPolicy[0], FIXED_FILTER_OPTIONS.dogPolicy[1]),
+    buildSelect('dogSize', FIXED_FILTER_OPTIONS.dogSize[0], FIXED_FILTER_OPTIONS.dogSize[1]),
     buildSelect('priceRange', '가격대', distinctValues(places, 'priceRange')),
   );
   const clear = Object.assign(document.createElement('button'), { type: 'reset', className: 'clear', textContent: '필터 모두 해제' });

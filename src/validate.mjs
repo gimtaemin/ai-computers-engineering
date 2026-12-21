@@ -1,6 +1,7 @@
-// DOM-free validation of the hand-edited places data (shared with the filter ticket).
+// DOM-free validation of the hand-edited places data.
 export const DOG_POLICIES = ['실내 가능', '테라스만', '불가'];
 export const DOG_SIZE_LIMITS = ['소형만', '제한 없음'];
+export const DOG_SIZES = ['소형견', '대형견']; // 보호자가 고르는 자기 반려견 크기 (필터용)
 export const REQUIRED_TEXT = ['name', 'cuisine', 'neighborhood', 'priceRange', 'note', 'mapUrl'];
 
 export function validatePlaces(places) {
@@ -16,6 +17,11 @@ export function validatePlaces(places) {
     if (!DOG_POLICIES.includes(p?.dogPolicy)) errors.push(`${label}: dogPolicy 값이 허용되지 않음 (${DOG_POLICIES.join('/')})`);
     if (!DOG_SIZE_LIMITS.includes(p?.dogSizeLimit)) errors.push(`${label}: dogSizeLimit 값이 허용되지 않음 (${DOG_SIZE_LIMITS.join('/')})`);
     if (typeof p?.mapUrl === 'string' && p.mapUrl.trim() && !/^https?:\/\//.test(p.mapUrl)) errors.push(`${label}: mapUrl 은 http(s) 주소여야 함`);
+    if (p && 'photo' in p) {
+      const ph = p.photo;
+      const ok = typeof ph === 'string' && ph.trim() !== '' && (/^https?:\/\//.test(ph) || !/^[a-z][a-z0-9+.-]*:/i.test(ph.trim()));
+      if (!ok) errors.push(`${label}: photo 는 http(s) 주소 또는 상대 경로여야 함`);
+    }
   });
   return errors;
 }
