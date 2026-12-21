@@ -1,7 +1,7 @@
-// Builds a place card element (needs a DOM document).
-export function renderCard(place, doc = document) {
+// Builds a place card element (needs the global document).
+export function renderCard(place) {
   const el = (tag, cls, text) => {
-    const e = doc.createElement(tag);
+    const e = document.createElement(tag);
     if (cls) e.className = cls;
     if (text !== undefined) e.textContent = text;
     return e;
