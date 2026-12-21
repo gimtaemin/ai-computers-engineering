@@ -1,0 +1,32 @@
+[
+  {
+    "name": "샘플 멍멍 브런치",
+    "cuisine": "브런치",
+    "neighborhood": "배곧동",
+    "priceRange": "1만원~2만원",
+    "dogPolicy": "실내 가능",
+    "dogSizeLimit": "제한 없음",
+    "note": "샘플 데이터입니다. 실내가 넓어서 큰 강아지도 편해요.",
+    "mapUrl": "https://map.naver.com/p/search/%EC%8B%9C%ED%9D%A5%20%EB%B0%B0%EA%B3%A7%EB%8F%99%20%EB%B8%8C%EB%9F%B0%EC%B9%98"
+  },
+  {
+    "name": "샘플 테라스 고깃집",
+    "cuisine": "고기구이",
+    "neighborhood": "정왕동",
+    "priceRange": "2만원 이상",
+    "dogPolicy": "테라스만",
+    "dogSizeLimit": "소형만",
+    "note": "샘플 데이터입니다. 테라스 자리만 반려견 동반이 가능해요.",
+    "mapUrl": "https://map.naver.com/p/search/%EC%8B%9C%ED%9D%A5%20%EC%A0%95%EC%99%95%EB%8F%99%20%EA%B3%A0%EA%B8%B0"
+  },
+  {
+    "name": "샘플 산책길 카페",
+    "cuisine": "카페",
+    "neighborhood": "은행동",
+    "priceRange": "1만원 이하",
+    "dogPolicy": "실내 가능",
+    "dogSizeLimit": "소형만",
+    "note": "샘플 데이터입니다. 산책 후 들르기 좋은 작은 카페예요.",
+    "mapUrl": "https://map.naver.com/p/search/%EC%8B%9C%ED%9D%A5%20%EC%9D%80%ED%96%89%EB%8F%99%20%EC%B9%B4%ED%8E%98"
+  }
+]
