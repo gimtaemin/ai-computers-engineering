@@ -1,0 +1,150 @@
+<!-- 학사일정 달력 위젯: 이 파일 전체를 HTML 편집기에 붙여넣습니다. -->
+<div id="inha-cal">
+  <div class="ic-side">
+    <div class="ic-head">
+      <button type="button" class="ic-prev" aria-label="이전 달">&#8249;</button>
+      <strong class="ic-title" aria-live="polite"></strong>
+      <button type="button" class="ic-next" aria-label="다음 달">&#8250;</button>
+    </div>
+    <table>
+      <thead>
+        <tr><th>일</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th>토</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <ul class="ic-list"></ul>
+</div>
+
+<style>
+#inha-cal { display: flex; border: 1px solid #e5e5e5; background: #fff; color: #333; text-align: left; line-height: 1.5; }
+#inha-cal * { box-sizing: border-box; }
+#inha-cal .ic-side { flex: 0 0 355px; padding: 28px 24px 32px; background: #f8f8f8; border-right: 1px solid #e5e5e5; }
+#inha-cal .ic-head { display: flex; align-items: center; justify-content: center; gap: 18px; margin-bottom: 14px; }
+#inha-cal .ic-title { font-size: 28px; font-weight: 500; }
+#inha-cal .ic-head button { width: 32px; height: 32px; padding: 0; border: 0; background: none; color: #333; font-size: 30px; line-height: 1; cursor: pointer; }
+#inha-cal .ic-head button:disabled { color: #ccc; cursor: default; }
+#inha-cal table { width: 100%; margin: 0; border: 0; border-collapse: collapse; table-layout: fixed; background: none; }
+#inha-cal th, #inha-cal td { height: 40px; padding: 0; border: 0; background: none; text-align: center; vertical-align: middle; }
+#inha-cal th { font-size: 18px; font-weight: 700; }
+#inha-cal td { font-size: 15px; }
+#inha-cal td span { display: inline-block; width: 34px; height: 34px; line-height: 32px; border: 1px dashed transparent; border-radius: 50%; }
+#inha-cal td span.ic-mark { border-color: #1f9d55; }
+#inha-cal tr > :first-child { color: #e0443e; }
+#inha-cal tr > :last-child { color: #2b7bc4; }
+#inha-cal .ic-list { flex: 1; min-width: 0; margin: 0; padding: 0; list-style: none; }
+#inha-cal .ic-list li { display: flex; gap: 12px; margin: 0; padding: 22px 28px; border-bottom: 1px dashed #ddd; background: none; font-size: 17px; }
+#inha-cal .ic-date { flex: 0 0 230px; }
+#inha-cal .ic-name { flex: 1; min-width: 0; word-break: keep-all; overflow-wrap: anywhere; }
+#inha-cal .ic-list li.ic-empty { color: #888; }
+@media (max-width: 768px) {
+  #inha-cal { display: block; }
+  #inha-cal .ic-side { padding: 20px 12px; border-right: 0; border-bottom: 1px solid #e5e5e5; }
+  #inha-cal .ic-list li { display: block; padding: 14px 16px; font-size: 15px; }
+  #inha-cal .ic-date { display: block; color: #777; }
+}
+</style>
+
+<script>
+(function () {
+  /* ===== 일정 입력: 여기만 고치면 됩니다 =====
+     하루짜리:  { start: "2026-03-02", name: "삼일절 대체휴일" },
+     기간:      { start: "2026-02-09", end: "2026-02-12", name: "수강 신청" },
+  */
+  var EVENTS = [
+  ];
+  /* 넘겨볼 수 있는 첫 달과 마지막 달 (2026 학년도) */
+  var FIRST_MONTH = "2026-02";
+  var LAST_MONTH = "2027-02";
+  /* ===== 입력 끝 ===== */
+
+  var DAYS = ["일", "월", "화", "수", "목", "금", "토"];
+  var root = document.getElementById("inha-cal");
+
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function key(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+
+  /* "2026-02-30" 같은 없는 날짜는 null */
+  function parse(text) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text || "");
+    if (!m) return null;
+    var d = new Date(+m[1], +m[2] - 1, +m[3]);
+    return key(d) === text ? d : null;
+  }
+
+  function label(text) {
+    var d = parse(text);
+    return pad(d.getMonth() + 1) + "." + pad(d.getDate()) + ". (" + DAYS[d.getDay()] + ")";
+  }
+
+  var events = EVENTS.filter(function (e) {
+    var end = e.end || e.start;
+    var ok = e.name && parse(e.start) && parse(end) && e.start <= end;
+    if (!ok && window.console) console.warn("학사일정: 잘못된 일정이라 건너뜁니다", e);
+    return ok;
+  }).map(function (e) {
+    return { start: e.start, end: e.end || e.start, name: e.name };
+  }).sort(function (a, b) {
+    return (a.start + a.end).localeCompare(b.start + b.end);
+  });
+
+  function add(parent, tag, className, text) {
+    var el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text !== undefined) el.textContent = text;
+    parent.appendChild(el);
+    return el;
+  }
+
+  function render() {
+    var year = +month.slice(0, 4);
+    var index = +month.slice(5) - 1;
+    var last = new Date(year, index + 1, 0).getDate();
+
+    root.querySelector(".ic-title").textContent = year + "." + pad(index + 1) + ".";
+    root.querySelector(".ic-prev").disabled = month <= FIRST_MONTH;
+    root.querySelector(".ic-next").disabled = month >= LAST_MONTH;
+
+    var body = root.querySelector("tbody");
+    body.textContent = "";
+    var row = add(body, "tr");
+    var blank = new Date(year, index, 1).getDay();
+    for (var i = 0; i < blank; i++) add(row, "td");
+    for (var day = 1; day <= last; day++) {
+      var date = new Date(year, index, day);
+      if (date.getDay() === 0 && row.children.length) row = add(body, "tr");
+      var k = key(date);
+      var weekday = date.getDay() !== 0 && date.getDay() !== 6;
+      var marked = weekday && events.some(function (e) { return e.start <= k && k <= e.end; });
+      add(add(row, "td"), "span", marked ? "ic-mark" : "", day);
+    }
+    while (row.children.length < 7) add(row, "td");
+
+    var list = root.querySelector(".ic-list");
+    list.textContent = "";
+    var shown = events.filter(function (e) {
+      return e.start.slice(0, 7) <= month && month <= e.end.slice(0, 7);
+    });
+    if (!shown.length) add(list, "li", "ic-empty", "등록된 일정이 없습니다.");
+    shown.forEach(function (e) {
+      var item = add(list, "li");
+      add(item, "span", "ic-date", e.start === e.end ? label(e.start) : label(e.start) + " ~ " + label(e.end));
+      add(item, "span", "ic-name", e.name);
+    });
+  }
+
+  function move(step) {
+    var d = new Date(+month.slice(0, 4), +month.slice(5) - 1 + step, 1);
+    month = key(d).slice(0, 7);
+    render();
+  }
+
+  var month = key(new Date()).slice(0, 7);
+  if (month < FIRST_MONTH) month = FIRST_MONTH;
+  if (month > LAST_MONTH) month = LAST_MONTH;
+
+  root.querySelector(".ic-prev").onclick = function () { move(-1); };
+  root.querySelector(".ic-next").onclick = function () { move(1); };
+  render();
+})();
+</script>
