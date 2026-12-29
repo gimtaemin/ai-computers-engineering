@@ -1,57 +1,44 @@
 const toggle = document.querySelector('#toggle');
-const nav = document.querySelector('nav');
+const group = document.querySelector('nav .group');
+const mealButton = group.querySelector('button');
+const mealMenu = document.querySelector('#meal-menu');
 const mobile = matchMedia('(max-width: 960px)');
-const labels = ['메뉴1', '메뉴2', '메뉴3', '메뉴4', '메뉴5', '메뉴6', '메뉴7'];
 
-function expand(button, open) {
-  button.setAttribute('aria-expanded', String(open));
-  if (button !== toggle) button.nextElementSibling.hidden = !open;
-}
-
-function closeGroups() {
-  nav.querySelectorAll('[aria-expanded="true"]').forEach(button => expand(button, false));
+function expandMeal(open) {
+  mealButton.setAttribute('aria-expanded', String(open));
+  mealMenu.hidden = !open;
 }
 
 function closeAll() {
-  closeGroups();
-  expand(toggle, false);
+  expandMeal(false);
+  toggle.setAttribute('aria-expanded', 'false');
 }
 
-labels.forEach((label, index) => {
-  const group = document.createElement('div');
-  group.className = 'group';
-  group.innerHTML = `
-    <button aria-expanded="false" aria-controls="list-${index}">${label}</button>
-    <ul hidden id="list-${index}">
-      <li>하위 메뉴1</li>
-      <li>하위 메뉴2</li>
-      <li>하위 메뉴3</li>
-    </ul>`;
-  const button = group.querySelector('button');
-  group.addEventListener('pointerenter', event => {
-    if (mobile.matches || event.pointerType !== 'mouse') return;
-    closeGroups();
-    expand(button, true);
-  });
-  group.addEventListener('pointerleave', event => {
-    if (!mobile.matches && event.pointerType === 'mouse') expand(button, false);
-  });
-  button.addEventListener('click', event => {
-    const open = button.ariaExpanded !== 'true' || (!mobile.matches && event.pointerType === 'mouse');
-    closeGroups();
-    expand(button, open);
-  });
-  group.addEventListener('focusout', () => expand(button, false));
-  nav.append(group);
+function desktopMouse(event) {
+  return !mobile.matches && event.pointerType === 'mouse';
+}
+
+group.addEventListener('pointerenter', event => {
+  if (desktopMouse(event)) expandMeal(true);
+});
+group.addEventListener('pointerleave', event => {
+  if (desktopMouse(event)) expandMeal(false);
+});
+mealButton.addEventListener('click', event => {
+  expandMeal(desktopMouse(event) || mealMenu.hidden);
+});
+group.addEventListener('focusout', event => {
+  if (!group.contains(event.relatedTarget)) expandMeal(false);
 });
 
 toggle.addEventListener('click', () => {
-  closeGroups();
-  expand(toggle, toggle.ariaExpanded !== 'true');
+  expandMeal(false);
+  toggle.setAttribute('aria-expanded', String(toggle.ariaExpanded !== 'true'));
 });
 mobile.addEventListener('change', closeAll);
 document.addEventListener('click', event => {
   if (!event.target.closest('header')) closeAll();
+  else if (!group.contains(event.target)) expandMeal(false);
 });
 document.addEventListener('keydown', event => {
   if (event.key !== 'Escape') return;

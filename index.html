@@ -19,7 +19,16 @@
     <button id="toggle" aria-label="전체 메뉴" aria-controls="navigation" aria-expanded="false">
       <span></span>
     </button>
-    <nav id="navigation" aria-label="주 메뉴"></nav>
+    <nav id="navigation" aria-label="주 메뉴">
+      <span class="item">학과 일정</span>
+      <div class="group">
+        <button class="item" aria-expanded="false" aria-controls="meal-menu">밥약 매칭</button>
+        <ul hidden id="meal-menu">
+          <li>교과목 시간표</li>
+        </ul>
+      </div>
+      <span class="item">Q&amp;A</span>
+    </nav>
   </header>
 </body>
 </html>
