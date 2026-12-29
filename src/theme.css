@@ -1,0 +1,55 @@
+:root[data-seed-color-mode="system"][data-seed-user-color-scheme] {
+  --seed-font-size-limit-max: 3;
+  --seed-line-height-limit-max: 3;
+  --blue: #1d398d;
+  --green: #00a651;
+  --primary: var(--blue);
+  --secondary: #006a42;
+  --marker: #008753;
+  --paper: #fff;
+  --canvas: #f5f7fa;
+  --line: #e2e6ee;
+  --ink: #161e30;
+  --sub: #536078;
+  --sunday: #bd3744;
+  --shade: rgb(29 57 141 / 4%);
+  --focus: #2659bf;
+  --seed-color-bg-brand-solid: var(--primary);
+  --seed-color-bg-brand-solid-pressed: color-mix(
+    in srgb,
+    var(--primary) 86%,
+    var(--ink)
+  );
+  --seed-color-fg-on-brand-solid: var(--paper);
+  --seed-color-bg-brand-weak: var(--blue-tint);
+  --seed-color-bg-brand-weak-pressed: color-mix(
+    in srgb,
+    var(--primary) 16%,
+    var(--paper)
+  );
+  --seed-color-fg-brand-contrast: var(--primary);
+  --seed-color-stroke-brand-weak: var(--primary);
+  --seed-color-fg-brand: var(--primary);
+  --seed-color-stroke-brand-solid: var(--primary);
+  --blue-tint: color-mix(in srgb, var(--primary) 9%, var(--paper));
+  --green-tint: color-mix(in srgb, var(--green) 12%, var(--paper));
+  --normal: var(--seed-font-size-t5);
+  --small: var(--seed-font-size-t4);
+  --caption: var(--seed-font-size-t3);
+  --bold: 700;
+  --medium: 550;
+  --heavy: 780;
+  --content: 1140px;
+}
+:root[data-seed-color-mode="system"][data-seed-user-color-scheme="dark"] {
+  --primary: #a1bcff;
+  --secondary: #71e5ad;
+  --marker: #48d696;
+  --paper: #191e28;
+  --canvas: #10141c;
+  --line: #343d4c;
+  --ink: #f4f6fc;
+  --sub: #bdc8dc;
+  --sunday: #ff949b;
+  --focus: #acc6ff;
+}

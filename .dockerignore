@@ -1,0 +1,9 @@
+*
+!package*.json
+!src/
+!assets/
+!calendar-widget/
+!index.html
+!tsconfig.json
+!*.config.*
+!public/
