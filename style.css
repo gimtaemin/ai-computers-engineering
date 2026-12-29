@@ -69,7 +69,7 @@ nav > * { flex: 1; }
   background: rgb(255 255 255 / 4%);
   box-shadow: inset 0 -2px #9ecaff;
 }
-ul {
+nav ul {
   position: absolute;
   top: 100%;
   width: 100%;
@@ -82,6 +82,7 @@ ul {
   background: #1c2026;
   color: #d6dde6;
 }
+main { max-width: 1200px; margin: 0 auto; padding: 32px 4vw; }
 @media (max-width: 960px) {
   header { height: 76px; padding-inline: 4vw; gap: 0; position: relative; }
   .brand { font-size: clamp(19px, 5.8vw, 25px); }
@@ -117,5 +118,5 @@ ul {
   }
   .group button::after { content: "+"; }
   .group button[aria-expanded="true"]::after { content: "−"; }
-  ul { position: static; text-align: left; padding-left: 8vw; }
+  nav ul { position: static; text-align: left; padding-left: 8vw; }
 }
